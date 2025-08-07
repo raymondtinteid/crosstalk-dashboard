@@ -3,61 +3,96 @@
   <head>
     <meta charset="UTF-8" />
     <title>Dynamic Assumption Form</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="style.css" />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: '#6366f1',
+              accent: '#f472b6',
+              surface: '#18181b',
+              card: '#27272a',
+              border: '#3f3f46',
+              input: '#27272a',
+              focus: '#818cf8',
+            },
+            fontFamily: {
+              sans: ['Inter', 'ui-sans-serif', 'system-ui'],
+            },
+            boxShadow: {
+              'glow': '0 0 0 2px #818cf8, 0 2px 8px 0 #818cf8',
+            }
+          }
+        }
+      }
+    </script>
   </head>
-  <body>
+  <body class="bg-gradient-to-br from-slate-900 via-indigo-900 to-fuchsia-900 min-h-screen font-sans">
     <!-- Product Selection Section -->
-    <div class="section" id="product-section">
-      <h2>Product Selection</h2>
-      <div class="input-group">
-        <label class="input-label" for="product">Product</label>
-        <select id="product" class="product-dropdown">
-          <option value="RCN">RCN</option>
-          <option value="Bond">Bond</option>
-        </select>
-      </div>
-    </div>
-
-    <!-- Assumptions Section -->
-    <div class="section" id="assumptions-section">
-      <h2>Assumptions</h2>
-
-      <!-- Product Information Subsection -->
-      <div class="subsection" id="product-info-subsection">
-        <h3>Product Information</h3>
-        <div class="form-grid" id="product-info-grid">
-          <!-- Populated by JS -->
+    <div class="max-w-3xl mx-auto mt-10">
+      <div class="rounded-2xl shadow-2xl bg-gradient-to-br from-slate-800 to-slate-900 border border-slate-700 p-8 mb-8">
+        <h2 class="text-3xl font-extrabold text-white mb-6 tracking-tight flex items-center gap-2">
+          <svg class="w-7 h-7 text-indigo-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 4v16m8-8H4"></path></svg>
+          Product Selection
+        </h2>
+        <div class="flex flex-col gap-4">
+          <label class="text-lg font-medium text-indigo-200" for="product">Product</label>
+          <select id="product" class="rounded-lg border border-indigo-400 bg-slate-900 text-white px-4 py-3 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all duration-200 shadow-md w-60">
+            <option value="RCN">RCN</option>
+            <option value="Bond">Bond</option>
+          </select>
         </div>
       </div>
 
-      <!-- Funding Options Subsection -->
-      <div class="subsection" id="funding-options-subsection">
-        <h3>Funding Options</h3>
-        <div class="form-grid" id="funding-options-grid">
-          <!-- Populated by JS -->
+      <!-- Assumptions Section -->
+      <div class="rounded-2xl shadow-2xl bg-gradient-to-br from-slate-800 to-slate-900 border border-slate-700 p-8 mb-8">
+        <h2 class="text-3xl font-extrabold text-white mb-6 tracking-tight flex items-center gap-2">
+          <svg class="w-7 h-7 text-pink-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 4v16m8-8H4"></path></svg>
+          Assumptions
+        </h2>
+        <!-- Product Information Subsection -->
+        <div class="mb-8">
+          <h3 class="text-xl font-semibold text-indigo-300 mb-3">Product Information</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="product-info-grid">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+        <!-- Funding Options Subsection -->
+        <div class="mb-8">
+          <h3 class="text-xl font-semibold text-pink-300 mb-3">Funding Options</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="funding-options-grid">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+        <!-- C assumptions Subsection -->
+        <div>
+          <h3 class="text-xl font-semibold text-fuchsia-300 mb-3">C assumptions</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="funding-grid"><!-- Populated by JS --></div>
         </div>
       </div>
 
-      <!-- C assumptions Subsection -->
-      <div class="subsection" id="funding-subsection">
-        <h3>C assumptions</h3>
-        <div class="form-grid" id="funding-grid"><!-- Populated by JS --></div>
+      <!-- Prompts Section -->
+      <div class="rounded-2xl shadow-2xl bg-gradient-to-br from-slate-800 to-slate-900 border border-slate-700 p-8 mb-8">
+        <h2 class="text-3xl font-extrabold text-white mb-6 tracking-tight flex items-center gap-2">
+          <svg class="w-7 h-7 text-fuchsia-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 4v16m8-8H4"></path></svg>
+          Prompts
+        </h2>
+        <div class="grid gap-6" id="prompts-grid"><!-- Populated by JS --></div>
+      </div>
+
+      <!-- Save Section -->
+      <div class="flex justify-center mb-10" id="save-section">
+        <button id="save-btn" class="bg-gradient-to-r from-pink-500 via-fuchsia-500 to-indigo-500 text-white font-bold py-4 px-10 rounded-xl shadow-xl hover:scale-105 hover:from-pink-400 hover:to-indigo-400 transition-all duration-200 text-lg tracking-wide border-2 border-fuchsia-300 focus:outline-none focus:ring-4 focus:ring-fuchsia-400/50">
+          <span class="flex items-center gap-2">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 16v2a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-2m5-4V4m0 0L7 8m5-4 4 4"></path></svg>
+            Save Current State to Disk
+          </span>
+        </button>
       </div>
     </div>
-
-    <!-- Prompts Section -->
-    <div class="section" id="prompts-section">
-      <h2>Prompts</h2>
-      <div class="prompts-grid" id="prompts-grid"><!-- Populated by JS --></div>
-    </div>
-
-    <!-- Save Section -->
-    <div class="section" id="save-section">
-      <button id="save-btn" class="save-button">
-        Save Current State to Disk
-      </button>
-    </div>
-
     <script src="script.js"></script>
   </body>
 </html>

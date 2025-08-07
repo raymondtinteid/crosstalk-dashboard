@@ -67,24 +67,26 @@ function renderFieldsInContainer(fields, containerId) {
   container.innerHTML = '';
   fields.forEach(field => {
     const group = document.createElement('div');
-    group.className = 'input-group';
+    group.className = '';
     group.innerHTML = `
-      <label class="input-label" for="${field.name}">${field.label}</label>
+      <label class="block text-base font-semibold text-indigo-200 mb-2" for="${field.name}">${field.label}</label>
       <input 
         type="${field.type}" 
         id="${field.name}" 
         name="${field.name}" 
         value="${values[field.name] || field.defaultValue || ''}" 
         autocomplete="off"
+        class="rounded-lg border border-indigo-400 bg-slate-900 text-white px-4 py-3 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all duration-200 shadow-md w-full placeholder:text-indigo-300"
+        placeholder="${field.label}"
       />
     `;
     container.appendChild(group);
-    
+
     // Set default value if it exists and field is empty
     if (field.defaultValue && !values[field.name]) {
       values[field.name] = field.defaultValue;
     }
-    
+
     // Listen for changes
     group.querySelector('input').addEventListener('input', (e) => {
       values[field.name] = e.target.value;
@@ -108,23 +110,22 @@ function renderPromptFields() {
   container.innerHTML = '';
   promptFields.forEach(promptField => {
     const group = document.createElement('div');
-    group.className = 'prompt-group';
+    group.className = 'relative flex flex-col gap-2 w-full';
 
     // Get the initial value - either stored value or default value
     const initialValue = promptValues[promptField.name] || promptField.defaultValue || '';
 
     // Collapsible details/summary with copy button and normal font
     group.innerHTML = `
-      <label class="input-label" for="${promptField.name}">${promptField.label}</label>
-      <div style="position: relative; width: 100%;">
-        <button type="button" class="copy-btn" onclick="copyPrompt('${promptField.name}')">Copy</button>
-        <details open>
-          <summary style="cursor:pointer;user-select:none;">Show/Hide</summary>
+      <label class="block text-base font-semibold text-fuchsia-200 mb-1" for="${promptField.name}">${promptField.label}</label>
+      <div class="relative w-full">
+        <button type="button" class="absolute top-2 right-2 z-10 bg-gradient-to-r from-indigo-500 to-pink-500 text-white font-bold py-1 px-4 rounded-lg shadow-md text-xs hover:scale-105 transition-all duration-150 copy-btn" onclick="copyPrompt('${promptField.name}')">Copy</button>
+        <details open class="w-full">
+          <summary class="cursor-pointer select-none text-indigo-300 font-medium text-sm py-1 px-2 rounded hover:bg-indigo-900/30 transition-all duration-150">Show/Hide</summary>
           <div 
             id="${promptField.name}" 
             name="${promptField.name}"
-            class="prompt-block"
-            style="font-family: inherit; font-size: 15px; background: #fafbfc; border: 1px solid #e3e4e8; border-radius: 7px; min-height: 80px; width: 100%; box-sizing: border-box; padding: 10px; white-space: pre-wrap; word-break: break-word; margin-top: 8px;"
+            class="prompt-block font-sans text-base bg-slate-800 border border-fuchsia-400/30 rounded-xl min-h-[80px] w-full box-border p-4 whitespace-pre-wrap break-words mt-2 outline-none text-fuchsia-100 shadow-inner"
             tabindex="0"
           >${initialValue}</div>
         </details>
@@ -264,9 +265,12 @@ function copyPrompt(promptName) {
   document.body.removeChild(temp);
 
   // Visual feedback
-  const copyBtn = block.parentElement.querySelector('.copy-btn');
-  copyBtn.textContent = 'Copied!';
-  setTimeout(() => copyBtn.textContent = 'Copy', 1000);
+// Find the copy button in the current prompt group
+  const copyBtn = block.parentElement.parentElement.querySelector('.copy-btn');
+  if (copyBtn) {
+    copyBtn.textContent = 'Copied!';
+    setTimeout(() => copyBtn.textContent = 'Copy', 1000);
+  }
 }
 
 // Make copyPrompt available globally for onclick handlers
