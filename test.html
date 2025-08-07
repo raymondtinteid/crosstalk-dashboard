@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Dynamic Assumption Form</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Product Selection Section -->
+    <div class="section" id="product-section">
+      <h2>Product Selection</h2>
+      <div class="input-group">
+        <label class="input-label" for="product">Product</label>
+        <select id="product" class="product-dropdown">
+          <option value="RCN">RCN</option>
+          <option value="Bond">Bond</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Assumptions Section -->
+    <div class="section" id="assumptions-section">
+      <h2>Assumptions</h2>
+
+      <!-- Product Information Subsection -->
+      <div class="subsection" id="product-info-subsection">
+        <h3>Product Information</h3>
+        <div class="form-grid" id="product-info-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Funding Options Subsection -->
+      <div class="subsection" id="funding-options-subsection">
+        <h3>Funding Options</h3>
+        <div class="form-grid" id="funding-options-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- C assumptions Subsection -->
+      <div class="subsection" id="funding-subsection">
+        <h3>C assumptions</h3>
+        <div class="form-grid" id="funding-grid"><!-- Populated by JS --></div>
+      </div>
+    </div>
+
+    <!-- Prompts Section -->
+    <div class="section" id="prompts-section">
+      <h2>Prompts</h2>
+      <div class="prompts-grid" id="prompts-grid"><!-- Populated by JS --></div>
+    </div>
+
+    <!-- Save Section -->
+    <div class="section" id="save-section">
+      <button id="save-btn" class="save-button">
+        Save Current State to Disk
+      </button>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
