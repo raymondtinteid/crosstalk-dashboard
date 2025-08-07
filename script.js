@@ -69,14 +69,14 @@ function renderFieldsInContainer(fields, containerId) {
     const group = document.createElement('div');
     group.className = '';
     group.innerHTML = `
-      <label class="block text-base font-semibold text-indigo-200 mb-2" for="${field.name}">${field.label}</label>
+      <label class="block text-base font-semibold text-primary mb-2" for="${field.name}">${field.label}</label>
       <input 
         type="${field.type}" 
         id="${field.name}" 
         name="${field.name}" 
         value="${values[field.name] || field.defaultValue || ''}" 
         autocomplete="off"
-        class="rounded-lg border border-indigo-400 bg-slate-900 text-white px-4 py-3 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all duration-200 shadow-md w-full placeholder:text-indigo-300"
+        class="rounded-lg border border-primary bg-card text-primary px-4 py-3 focus:ring-2 focus:ring-focus focus:border-focus transition-all duration-200 shadow-md w-full placeholder:text-primary/60"
         placeholder="${field.label}"
       />
     `;
@@ -117,15 +117,15 @@ function renderPromptFields() {
 
     // Collapsible details/summary with copy button and normal font
     group.innerHTML = `
-      <label class="block text-base font-semibold text-fuchsia-200 mb-1" for="${promptField.name}">${promptField.label}</label>
+      <label class="block text-base font-semibold text-primary mb-1" for="${promptField.name}">${promptField.label}</label>
       <div class="relative w-full">
-        <button type="button" class="absolute top-2 right-2 z-10 bg-gradient-to-r from-indigo-500 to-pink-500 text-white font-bold py-1 px-4 rounded-lg shadow-md text-xs hover:scale-105 transition-all duration-150 copy-btn" onclick="copyPrompt('${promptField.name}')">Copy</button>
+        <button type="button" class="absolute top-2 right-2 z-10 bg-gold text-primary font-bold py-1 px-4 rounded-lg shadow-md text-xs hover:scale-105 hover:bg-accent hover:text-white transition-all duration-150 copy-btn" onclick="copyPrompt('${promptField.name}')">Copy</button>
         <details open class="w-full">
-          <summary class="cursor-pointer select-none text-indigo-300 font-medium text-sm py-1 px-2 rounded hover:bg-indigo-900/30 transition-all duration-150">Show/Hide</summary>
+          <summary class="cursor-pointer select-none text-primary font-medium text-sm py-1 px-2 rounded hover:bg-accent/10 transition-all duration-150">Show/Hide</summary>
           <div 
             id="${promptField.name}" 
             name="${promptField.name}"
-            class="prompt-block font-sans text-base bg-slate-800 border border-fuchsia-400/30 rounded-xl min-h-[80px] w-full box-border p-4 whitespace-pre-wrap break-words mt-2 outline-none text-fuchsia-100 shadow-inner"
+            class="prompt-block font-sans text-base bg-surface border border-gold/30 rounded-xl min-h-[80px] w-full box-border p-4 whitespace-pre-wrap break-words mt-2 outline-none text-primary shadow-inner"
             tabindex="0"
           >${initialValue}</div>
         </details>
