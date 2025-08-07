@@ -118,7 +118,7 @@ function renderPromptFields() {
       <label class="input-label" for="${promptField.name}">${promptField.label}</label>
       <div style="position: relative; width: 100%;">
         <button type="button" class="copy-btn" onclick="copyPrompt('${promptField.name}')">Copy</button>
-        <details>
+        <details open>
           <summary style="cursor:pointer;user-select:none;">Show/Hide</summary>
           <div 
             id="${promptField.name}" 
