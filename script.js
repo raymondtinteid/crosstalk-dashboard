@@ -102,9 +102,7 @@ function renderInputFields() {
   renderFieldsInContainer(fundingSituationFields, 'funding-grid');
 }
 
-/**
- * Render prompt fields as collapsible, non-editable, normal-font blocks.
- */
+ // Markdown rendering: uses window.marked (from CDN).
 function renderPromptFields() {
   const container = document.getElementById('prompts-grid');
   container.innerHTML = '';
@@ -112,10 +110,8 @@ function renderPromptFields() {
     const group = document.createElement('div');
     group.className = 'relative flex flex-col gap-2 w-full';
 
-    // Get the initial value - either stored value or default value
     const initialValue = promptValues[promptField.name] || promptField.defaultValue || '';
-
-    // Collapsible details/summary with copy button and normal font
+    const rendered = window.marked ? window.marked.parse(initialValue) : initialValue;
     group.innerHTML = `
       <label class="block text-base font-semibold text-primary mb-1" for="${promptField.name}">${promptField.label}</label>
       <div class="relative w-full">
@@ -125,15 +121,13 @@ function renderPromptFields() {
           <div 
             id="${promptField.name}" 
             name="${promptField.name}"
-            class="prompt-block font-sans text-base bg-surface border border-gold/30 rounded-xl min-h-[80px] w-full box-border p-4 whitespace-pre-wrap break-words mt-2 outline-none text-primary shadow-inner"
+            class="prompt-block font-sans text-base bg-surface border border-gold/30 rounded-xl min-h-[80px] w-full box-border p-4 whitespace-pre-wrap break-words mt-2 outline-none text-primary shadow-inner markdown-body"
             tabindex="0"
-          >${initialValue}</div>
+          >${rendered}</div>
         </details>
       </div>
     `;
     container.appendChild(group);
-
-    // Set the initial value in promptValues if not already set
     if (!promptValues[promptField.name] && promptField.defaultValue) {
       promptValues[promptField.name] = promptField.defaultValue;
     }
@@ -180,41 +174,59 @@ function getCAssumptionsString() {
 
 /**
  * Update all prompts with their respective content
- * (now updates the textContent of the prompt-block divs)
+ * (updates the innerHTML with rendered markdown)
  */
 function updatePrompts() {
   updatePartA();
   updatePartB();
   updatePartC();
+  // Also re-render markdown for all prompt fields
+  promptFields.forEach(f => {
+    const block = document.getElementById(f.name);
+    if (block && window.marked) {
+      block.innerHTML = window.marked.parse(promptValues[f.name] || f.defaultValue || '');
+    } else if (block) {
+      block.textContent = promptValues[f.name] || f.defaultValue || '';
+    }
+  });
 }
 
-// Update Part A with current assumptions
 function updatePartA() {
+  const assumptionsText = getAssumptionsString();
+  promptValues['partA'] = assumptionsText;
   const partABlock = document.getElementById('partA');
   if (partABlock) {
-    const assumptionsText = getAssumptionsString();
-    partABlock.textContent = assumptionsText;
-    promptValues['partA'] = assumptionsText;
+    if (window.marked) {
+      partABlock.innerHTML = window.marked.parse(assumptionsText);
+    } else {
+      partABlock.textContent = assumptionsText;
+    }
   }
 }
 
-// Update Part B with funding options
 function updatePartB() {
+  const fundingOptionsText = getFundingOptionsString();
+  promptValues['partB'] = fundingOptionsText;
   const partBBlock = document.getElementById('partB');
   if (partBBlock) {
-    const fundingOptionsText = getFundingOptionsString();
-    partBBlock.textContent = fundingOptionsText;
-    promptValues['partB'] = fundingOptionsText;
+    if (window.marked) {
+      partBBlock.innerHTML = window.marked.parse(fundingOptionsText);
+    } else {
+      partBBlock.textContent = fundingOptionsText;
+    }
   }
 }
 
-// Update Part C with C assumptions
 function updatePartC() {
+  const cAssumptionsText = getCAssumptionsString();
+  promptValues['partC'] = cAssumptionsText;
   const partCBlock = document.getElementById('partC');
   if (partCBlock) {
-    const cAssumptionsText = getCAssumptionsString();
-    partCBlock.textContent = cAssumptionsText;
-    promptValues['partC'] = cAssumptionsText;
+    if (window.marked) {
+      partCBlock.innerHTML = window.marked.parse(cAssumptionsText);
+    } else {
+      partCBlock.textContent = cAssumptionsText;
+    }
   }
 }
 
