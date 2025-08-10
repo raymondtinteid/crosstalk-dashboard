@@ -50,7 +50,7 @@ const promptFields = [
   { label: "Part A: Pre-Calculation & Analysis", name: "partA" },
   { label: "Part B: The Funding Options", name: "partB" },
   { label: "Part C: Scenario Analysis", name: "partC" },
-  { label: "Part D: FX Sensitivity Analysis", name: "partD", defaultValue: "this is part d" },
+  { label: "Part D: FX Sensitivity Analysis", name: "partD", defaultValue: "# this is a header\n- this is part d\n- this is another item " },
   { label: "Part E: Full Narrative Generation", name: "partE", defaultValue: "this is part e" }
 ];
 
