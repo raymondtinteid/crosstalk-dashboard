@@ -55,9 +55,9 @@ const promptFields = [
 ];
 
 let currentProduct = 'RCN';
-let productInfoFields = fieldConfigs[currentProduct].productInfo;
-let fundingOptionsFields = fieldConfigs[currentProduct].fundingOptions;
-let fundingSituationFields = fieldConfigs[currentProduct].fundingSituation;
+let productInfoFields = null;
+let fundingOptionsFields = null;
+let fundingSituationFields = null;
 const values = {};
 const promptValues = {};
 
@@ -369,8 +369,11 @@ function saveCurrentState() {
   }
 }
 
-// Initialization
 function init() {
+  productInfoFields = fieldConfigs[currentProduct].productInfo;
+  fundingOptionsFields = fieldConfigs[currentProduct].fundingOptions;
+  fundingSituationFields = fieldConfigs[currentProduct].fundingSituation;
+
   // Initialize values for current product with defaults
   [...productInfoFields, ...fundingOptionsFields, ...fundingSituationFields].forEach(f => {
     if (!(f.name in values)) {
@@ -384,22 +387,20 @@ function init() {
       promptValues[f.name] = f.defaultValue || '';
     }
   });
-  
+
   renderInputFields();
   renderPromptFields();
-  updatePrompts(); // This will populate Part A, B, and C
-  
-  // Product dropdown listener
+  updatePrompts();
+
   document.getElementById('product').addEventListener('change', (e) => {
     handleProductChange(e.target.value);
   });
-  
-  // Save button listener
+
   document.getElementById('save-btn').addEventListener('click', saveCurrentState);
 }
 
 // Start the application when DOM is loaded
-document.addEventListener('DOMContentLoaded', init);
+document.addEventListener('DOMContentLoaded', loadDefaultsAndInit);
 
 // To extend: 
 // 1. Add new products to fieldConfigs object with productInfo, fundingOptions, and fundingSituation arrays
