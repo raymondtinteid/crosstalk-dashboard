@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <title>Sales Narrative Playbook</title>
+    <title>Dynamic Assumption Form</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="style.css" />
@@ -11,54 +11,37 @@
         theme: {
           extend: {
             colors: {
-              primary: "#1d232c", // Charcoal
-              accent: "#266150", // Conservative green
-              surface: "#f5f5f5", // Light neutral
-              card: "#e5e6e7", // Light gray
-              border: "#3f3f46",
-              input: "#e5e6e7",
-              focus: "#288cfa", // Classic blue
-              gold: "#bfa14a", // Gold accent
+              primary: '#1d232c', // Charcoal
+              accent: '#266150',  // Conservative green
+              surface: '#f5f5f5', // Light neutral
+              card: '#e5e6e7',    // Light gray
+              border: '#3f3f46',
+              input: '#e5e6e7',
+              focus: '#288cfa',   // Classic blue
+              gold: '#bfa14a',    // Gold accent
             },
             fontFamily: {
-              sans: ["Inter", "ui-sans-serif", "system-ui"],
+              sans: ['Inter', 'ui-sans-serif', 'system-ui'],
             },
             boxShadow: {
-              glow: "0 0 0 2px #288cfa, 0 2px 8px 0 #288cfa",
-            },
-          },
-        },
-      };
+              'glow': '0 0 0 2px #288cfa, 0 2px 8px 0 #288cfa',
+            }
+          }
+        }
+      }
     </script>
   </head>
   <body class="bg-surface min-h-screen font-sans">
     <!-- Product Selection Section -->
     <div class="max-w-3xl mx-auto mt-10">
-      <div
-        class="rounded-2xl shadow-2xl bg-card border border-primary p-8 mb-8"
-      >
-        <h2
-          class="text-3xl font-extrabold text-primary mb-6 tracking-tight flex items-center gap-2"
-        >
-          <svg
-            class="w-7 h-7 text-primary"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            viewBox="0 0 24 24"
-          >
-            <path d="M12 4v16m8-8H4"></path>
-          </svg>
-          Choose a product
+      <div class="rounded-2xl shadow-2xl bg-card border border-primary p-8 mb-8">
+        <h2 class="text-3xl font-extrabold text-primary mb-6 tracking-tight flex items-center gap-2">
+          <svg class="w-7 h-7 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 4v16m8-8H4"></path></svg>
+          Product Selection
         </h2>
         <div class="flex flex-col gap-4">
-          <label class="text-lg font-medium text-primary" for="product"
-            >Product</label
-          >
-          <select
-            id="product"
-            class="rounded-lg border border-primary bg-card text-primary px-4 py-3 focus:ring-2 focus:ring-focus focus:border-focus transition-all duration-200 shadow-md w-60"
-          >
+          <label class="text-lg font-medium text-primary" for="product">Product</label>
+          <select id="product" class="rounded-lg border border-primary bg-card text-primary px-4 py-3 focus:ring-2 focus:ring-focus focus:border-focus transition-all duration-200 shadow-md w-60">
             <option value="RCN">RCN</option>
             <option value="Bond">Bond</option>
           </select>
@@ -66,102 +49,46 @@
       </div>
 
       <!-- Assumptions Section -->
-      <div
-        class="rounded-2xl shadow-2xl bg-card border border-primary p-8 mb-8"
-      >
-        <h2
-          class="text-3xl font-extrabold text-primary mb-6 tracking-tight flex items-center gap-2"
-        >
-          <svg
-            class="w-7 h-7 text-accent"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            viewBox="0 0 24 24"
-          >
-            <path d="M12 4v16m8-8H4"></path>
-          </svg>
-          Product and client assumptions
+      <div class="rounded-2xl shadow-2xl bg-card border border-primary p-8 mb-8">
+        <h2 class="text-3xl font-extrabold text-primary mb-6 tracking-tight flex items-center gap-2">
+          <svg class="w-7 h-7 text-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 4v16m8-8H4"></path></svg>
+          Assumptions
         </h2>
-        <p>
-          Fill out each field to provide custom information on your specific
-          case. The values will be populated in the prompts below.
-        </p>
-        <br />
         <!-- Product Information Subsection -->
         <div class="mb-8">
-          <h3 class="text-xl font-semibold text-primary mb-3">
-            Product Information
-          </h3>
-          <div
-            class="grid grid-cols-1 md:grid-cols-2 gap-6"
-            id="product-info-grid"
-          >
+          <h3 class="text-xl font-semibold text-primary mb-3">Product Information</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="product-info-grid">
             <!-- Populated by JS -->
           </div>
         </div>
         <!-- Funding Options Subsection -->
         <div class="mb-8">
-          <h3 class="text-xl font-semibold text-accent mb-3">
-            Funding Options
-          </h3>
-          <div
-            class="grid grid-cols-1 md:grid-cols-2 gap-6"
-            id="funding-options-grid"
-          >
+          <h3 class="text-xl font-semibold text-accent mb-3">Funding Options</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="funding-options-grid">
             <!-- Populated by JS -->
           </div>
         </div>
         <!-- C assumptions Subsection -->
         <div>
           <h3 class="text-xl font-semibold text-gold mb-3">C assumptions</h3>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="funding-grid">
-            <!-- Populated by JS -->
-          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="funding-grid"><!-- Populated by JS --></div>
         </div>
       </div>
 
       <!-- Prompts Section -->
-      <div
-        class="rounded-2xl shadow-2xl bg-card border border-primary p-8 mb-8"
-      >
-        <h2
-          class="text-3xl font-extrabold text-primary mb-6 tracking-tight flex items-center gap-2"
-        >
-          <svg
-            class="w-7 h-7 text-gold"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            viewBox="0 0 24 24"
-          >
-            <path d="M12 4v16m8-8H4"></path>
-          </svg>
-          Generated Prompts
+      <div class="rounded-2xl shadow-2xl bg-card border border-primary p-8 mb-8">
+        <h2 class="text-3xl font-extrabold text-primary mb-6 tracking-tight flex items-center gap-2">
+          <svg class="w-7 h-7 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 4v16m8-8H4"></path></svg>
+          Prompts
         </h2>
-        <p>Copy each prompt one by one and insert into Copilot.</p>
-        <br />
         <div class="grid gap-6" id="prompts-grid"><!-- Populated by JS --></div>
       </div>
 
       <!-- Save Section -->
       <div class="flex justify-center mb-10" id="save-section">
-        <button
-          id="save-btn"
-          class="bg-gold text-primary font-bold py-4 px-10 rounded-xl shadow-xl hover:scale-105 hover:bg-accent hover:text-white transition-all duration-200 text-lg tracking-wide border-2 border-gold focus:outline-none focus:ring-4 focus:ring-gold/50"
-        >
+        <button id="save-btn" class="bg-gold text-primary font-bold py-4 px-10 rounded-xl shadow-xl hover:scale-105 hover:bg-accent hover:text-white transition-all duration-200 text-lg tracking-wide border-2 border-gold focus:outline-none focus:ring-4 focus:ring-gold/50">
           <span class="flex items-center gap-2">
-            <svg
-              class="w-6 h-6 text-primary"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              viewBox="0 0 24 24"
-            >
-              <path
-                d="M17 16v2a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-2m5-4V4m0 0L7 8m5-4 4 4"
-              ></path>
-            </svg>
+            <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 16v2a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-2m5-4V4m0 0L7 8m5-4 4 4"></path></svg>
             Save Current State to Disk
           </span>
         </button>
